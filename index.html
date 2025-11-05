@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Crafter v8.0 - The Halloween Update</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login/Signup Modal -->
+    <div id="auth-modal">
+        <div id="auth-container">
+            <h1>Code Crafter</h1>
+            <div id="login-view">
+                <h2>Login</h2>
+                <input type="text" id="login-username" placeholder="Username" autocomplete="username">
+                <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+                <button id="login-button">Login</button>
+                <p>Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+            </div>
+            <div id="signup-view" class="hidden">
+                <h2>Sign Up</h2>
+                <input type="text" id="signup-username" placeholder="Username" autocomplete="username">
+                <input type="password" id="signup-password" placeholder="Password" autocomplete="new-password">
+                <button id="signup-button">Sign Up</button>
+                <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+            <p id="auth-message" class="auth-error"></p>
+            <button id="play-guest-button">Play as Guest</button>
+        </div>
+    </div>
+
+    <div id="game-container" class="hidden">
+        <header>
+            <h1>Code Crafter <span id="version">v8.0</span></h1>
+            <p>Welcome, <span id="player-username"></span>! - Rank: <span id="player-rank">Newbie</span></p>
+        </header>
+
+        <div id="stats-container">
+            <h2><span id="loc-count">0</span> LoC</h2>
+            <p><span id="lps-count">0</span> LoC per second</p>
+            <p class="prestige-currency">Legacy Code: <span id="lc-count">0</span> LC</p>
+            <p id="event-currency-display" class="event-currency hidden">Code-o'-Lanterns: <span id="event-currency-count">0</span> 🎃</p>
+        </div>
+
+        <div id="main-action-container">
+            <button id="main-click-button">Write Code</button>
+        </div>
+        
+        <div id="bug-container"></div>
+
+        <div id="tabs">
+            <button class="tab-link active" data-tab="Coders">Auto-Coders</button>
+            <button class="tab-link" data-tab="Upgrades">Upgrades</button>
+            <button class="tab-link" data-tab="Features">Features</button>
+            <button class="tab-link" data-tab="Achievements">Achievements</button>
+            <button class="tab-link" data-tab="Prestige">Prestige</button>
+            <div class="dropdown">
+                <button class="tab-link" id="more-dropdown-btn">More</button>
+                <div id="more-dropdown-content" class="dropdown-content">
+                    <button class="tab-link" data-tab="Stats">Stats</button>
+                    <button class="tab-link" data-tab="Settings">Settings</button>
+                    <button id="halloween-tab" class="tab-link event-tab hidden" data-tab="Halloween">Halloween</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-container">
+            <div id="Coders" class="tab-content active">
+                <!-- Coder buttons will be dynamically generated here -->
+            </div>
+            <div id="Upgrades" class="tab-content">
+                 <!-- Upgrade buttons will be dynamically generated here -->
+            </div>
+            <div id="Features" class="tab-content">
+                <div id="feature-list" class="upgrade-column">
+                    <h3>Ship a Feature</h3>
+                    <p>Spend LoC to launch a feature, granting a powerful temporary boost.</p>
+                </div>
+                <div id="active-features" class="upgrade-column">
+                     <h3>Active Boosts</h3>
+                </div>
+            </div>
+            <div id="Achievements" class="tab-content">
+                <p>Each achievement grants a permanent +1% bonus to total LoC/s.</p>
+                <div class="achievement-filters">
+                    <button data-filter="all" class="active">All</button>
+                    <button data-filter="unlocked">Unlocked</button>
+                    <button data-filter="locked">Locked</button>
+                </div>
+                <div id="achievement-list" class="achievement-grid"></div>
+            </div>
+            <div id="Prestige" class="tab-content">
+                <div class="prestige-info">
+                    <p>Reach <strong>1.00e9 LoC</strong> earned in this project to "Refactor".</p>
+                    <p>You will earn: <strong id="prestige-gain">0</strong> LC</p>
+                    <button id="prestige-button">Refactor Project</button>
+                </div>
+                <div id="prestige-upgrades-container" class="upgrade-column"></div>
+            </div>
+            <div id="Stats" class="tab-content">
+                <ul id="stats-list"></ul>
+            </div>
+             <div id="Settings" class="tab-content">
+                <h3>Game Settings</h3>
+                <div class="setting-item">
+                    <label for="username-input">Player Name:</label>
+                    <input type="text" id="username-input" disabled>
+                     <button id="logout-button" class="settings-button danger">Logout</button>
+                </div>
+                 <div class="setting-item">
+                    <label for="number-format-select">Number Formatting:</label>
+                    <select id="number-format-select">
+                        <option value="short">Short Scale (K, M, B)</option>
+                        <option value="scientific">Scientific (1e6)</option>
+                        <option value="long">Long (1,000,000)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="buy-amount-select">Buy Amount:</label>
+                    <select id="buy-amount-select">
+                        <option value="1">1</option>
+                        <option value="10">10</option>
+                        <option value="100">100</option>
+                        <option value="max">Max</option>
+                    </select>
+                </div>
+                <button id="save-button" class="settings-button">Manual Save</button>
+                <button id="hard-reset-button" class="settings-button danger">Hard Reset Account</button>
+            </div>
+            <div id="Halloween" class="tab-content event-content">
+                <div class="upgrade-column">
+                    <h3>Spooky Upgrades</h3>
+                    <p>Spend 🎃 to unlock powerful, temporary upgrades for the event!</p>
+                    <div id="event-upgrades-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="admin-panel" class="hidden">
+        <h2>Admin Panel</h2>
+        <div class="admin-row">
+            <div class="admin-section">
+                 <input type="number" id="admin-loc-amount" placeholder="LoC Amount"><button id="admin-add-loc">Add</button><button id="admin-set-loc">Set</button>
+            </div>
+            <div class="admin-section">
+                <input type="number" id="admin-lc-amount" placeholder="LC Amount"><button id="admin-add-lc">Add</button><button id="admin-set-lc">Set</button>
+            </div>
+            <div class="admin-section">
+                <input type="number" id="admin-event-amount" placeholder="Event Currency"><button id="admin-add-event">Add</button>
+            </div>
+        </div>
+        <div class="admin-row">
+            <div class="admin-section">
+                <input type="number" id="admin-coder-amount" value="1">
+                <select id="admin-coder-type"></select>
+                <button id="admin-add-coder">Add Coder</button>
+            </div>
+            <div class="admin-section">
+                 <select id="admin-achievement-select"></select>
+                 <button id="admin-unlock-achievement">Unlock Ach</button>
+            </div>
+        </div>
+         <div class="admin-row">
+            <div class="admin-section">
+                <label for="admin-speed-slider">Game Speed: <span id="admin-speed-label">1x</span></label>
+                <input type="range" id="admin-speed-slider" min="0.1" max="10" step="0.1" value="1">
+            </div>
+            <div class="admin-section">
+                <button id="admin-start-event">Start Halloween</button>
+                <button id="admin-stop-event">Stop Event</button>
+            </div>
+        </div>
+        <div class="admin-row">
+            <button id="admin-max-coders">Get 100 Coders</button>
+            <button id="admin-unlock-upgrades">Unlock Upgrades</button>
+            <button id="admin-trigger-bug">Trigger Bug</button>
+            <button id="admin-trigger-feature">Trigger Feature</button>
+            <button id="admin-reset-prestige" class="danger">Reset Prestige</button>
+        </div>
+        <div class="admin-row">
+            <button id="admin-complete-upgrades">Complete All Upgrades</button>
+            <button id="admin-unlock-all-ach">Unlock All Achievements</button>
+            <button id="admin-add-10k-event">Get 10k Event Currency</button>
+        </div>
+        <div class="admin-row">
+            <button id="admin-add-t-loc">+1T LoC</button>
+            <button id="admin-add-k-lc">+1k LC</button>
+            <button id="admin-lvl-prestige">+10 All Prestige Lvls</button>
+            <button id="admin-reset-features">Reset Features</button>
+        </div>
+        <div class="admin-row">
+            <button id="admin-export-save">Export Save</button>
+            <button id="admin-import-save">Import Save</button>
+        </div>
+        <button id="admin-close">Close</button>
+    </div>
+
+    <div id="offline-progress-popup" class="hidden">
+        <h2>Welcome Back!</h2>
+        <p>While you were away for <span id="offline-time"></span>, your team generated:</p>
+        <p class="offline-gains"><span id="offline-loc"></span> LoC</p>
+        <button id="offline-close">Awesome!</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
