@@ -128,6 +128,20 @@
                         <option value="max">Max</option>
                     </select>
                 </div>
+
+                <!-- UI scale selector will be injected here by ui-scale.js if not present -->
+                <div id="ui-scale-container" class="setting-item" style="display:none;">
+                    <label for="ui-scale-select">UI Scale:</label>
+                    <select id="ui-scale-select">
+                        <option value="1.0">1.00</option>
+                        <option value="1.15">1.15</option>
+                        <option value="1.25" selected>1.25 (default)</option>
+                        <option value="1.4">1.40</option>
+                        <option value="1.6">1.60</option>
+                    </select>
+                    <small style="color:var(--text-muted-color); display:block; margin-top:6px;">Adjust UI size for touch or large screens.</small>
+                </div>
+
                 <button id="save-button" class="settings-button">Manual Save</button>
                 <button id="hard-reset-button" class="settings-button danger">Hard Reset Account</button>
             </div>
@@ -207,6 +221,8 @@
         <button id="offline-close">Awesome!</button>
     </div>
 
+    <!-- UI scale helper script (applies and injects a UI scale control) -->
+    <script src="ui-scale.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
